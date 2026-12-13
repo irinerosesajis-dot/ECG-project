@@ -1,0 +1,709 @@
+/* ==========================================================================
+   ECG Arrhythmia Detection System - Clinical Light Stylesheet
+   ========================================================================== */
+
+:root {
+    --bg-main: #f7f8fa;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fbfbfc;
+    --border-color: #e2e5eb;
+    --border-color-strong: #c8ccd6;
+
+    --accent: #0f6e63;
+    --accent-hover: #0b544c;
+    --accent-soft: rgba(15, 110, 99, 0.08);
+    --accent-soft-strong: rgba(15, 110, 99, 0.14);
+
+    --color-n: #1a7a4c;
+    --color-s: #a9701a;
+    --color-v: #a3392f;
+    --color-f: #5f4b9e;
+    --color-q: #5b6472;
+
+    --accent-red: #a3392f;
+
+    --text-main: #1c2430;
+    --text-muted: #5b6472;
+    --text-dim: #8890a0;
+
+    --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card Utility (flat, bordered -- no blur, no glow) */
+.glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(28, 36, 48, 0.04);
+}
+
+/* Navbar */
+.navbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.brand-icon {
+    color: var(--accent);
+}
+
+.brand-accent {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* Main Content Layout */
+.main-content {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+    width: 100%;
+}
+
+/* Dashboard Hero */
+.dashboard-hero {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 760px;
+    margin: 0 auto 2rem auto;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid var(--border-color-strong);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-main);
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem;
+    font-size: 1.05rem;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    border-radius: 5px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.btn-outline:hover {
+    background: var(--accent-soft);
+}
+
+/* Stats Cards Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    padding: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.icon-blue { background: var(--accent-soft); color: var(--accent); }
+.icon-green { background: rgba(26, 122, 76, 0.1); color: var(--color-n); }
+.icon-red { background: rgba(163, 57, 47, 0.1); color: var(--color-v); }
+.icon-purple { background: rgba(95, 75, 158, 0.1); color: var(--color-f); }
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* Architecture Highlights */
+.section-container {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+}
+
+.architecture-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+}
+
+.arch-card {
+    padding: 1.6rem;
+    position: relative;
+}
+
+.arch-number {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--border-color-strong);
+    position: absolute;
+    top: 1rem;
+    right: 1.4rem;
+}
+
+.arch-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.arch-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Table Design */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    padding: 0.9rem 1.1rem;
+    background: var(--bg-main);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.92rem;
+}
+
+.data-table tr:hover {
+    background: var(--bg-main);
+}
+
+/* Badges */
+.badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-N { background: rgba(26, 122, 76, 0.1); color: var(--color-n); border: 1px solid rgba(26, 122, 76, 0.35); }
+.badge-S { background: rgba(169, 112, 26, 0.1); color: var(--color-s); border: 1px solid rgba(169, 112, 26, 0.35); }
+.badge-V { background: rgba(163, 57, 47, 0.1); color: var(--color-v); border: 1px solid rgba(163, 57, 47, 0.35); }
+.badge-F { background: rgba(95, 75, 158, 0.1); color: var(--color-f); border: 1px solid rgba(95, 75, 158, 0.35); }
+.badge-Q { background: rgba(91, 100, 114, 0.1); color: var(--color-q); border: 1px solid rgba(91, 100, 114, 0.35); }
+
+/* Upload Page */
+.upload-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.drag-drop-zone {
+    border: 1.5px dashed var(--border-color-strong);
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    background: var(--bg-main);
+    position: relative;
+}
+
+.drag-drop-zone:hover, .drag-drop-zone.dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.file-input-field {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-name-display {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.file-info-box {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.2rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.file-info-box ul {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+}
+
+/* Results Page */
+.summary-banner {
+    padding: 1.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--accent);
+}
+
+.banner-N { border-left-color: var(--color-n); }
+.banner-S { border-left-color: var(--color-s); }
+.banner-V { border-left-color: var(--color-v); }
+.banner-F { border-left-color: var(--color-f); }
+
+.class-title {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 0.3rem;
+}
+
+.confidence-val {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+.confidence-bar-bg {
+    width: 200px;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.confidence-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+/* Probabilities Distribution */
+.probabilities-grid {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.prob-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+}
+
+.prob-bar-bg {
+    height: 7px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.prob-bar-fill { height: 100%; border-radius: 4px; }
+.fill-N { background: var(--color-n); }
+.fill-S { background: var(--color-s); }
+.fill-V { background: var(--color-v); }
+.fill-F { background: var(--color-f); }
+.fill-Q { background: var(--color-q); }
+
+/* Visuals Grid */
+.visuals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.visual-card {
+    padding: 1.4rem;
+}
+
+.visual-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.plot-img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.shap-card {
+    padding: 1.4rem;
+}
+
+.shap-description {
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-top: 3rem;
+}
+
+.disclaimer {
+    margin-top: 0.4rem;
+    color: var(--text-dim);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+    margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Plain-Language Result Summary */
+.plain-summary {
+    padding: 1.6rem 1.8rem;
+}
+
+.plain-summary-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.plain-summary-confidence {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.plain-summary-disclaimer {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Error Page */
+.error-container {
+    max-width: 560px;
+    margin: 3rem auto;
+    padding: 3rem 2rem;
+}
+
+.error-icon {
+    font-size: 2.6rem;
+    color: var(--color-v);
+    margin-bottom: 1rem;
+}
+
+.error-container h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.error-text {
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+}
+
+.error-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Navbar Auth Section */
+.nav-links-right {
+    align-items: center;
+}
+
+.nav-username {
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 0.5rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Auth Pages (Login / Sign Up) */
+.auth-container {
+    max-width: 440px;
+    margin: 2rem auto;
+}
+
+.auth-card {
+    padding: 2.5rem;
+}
+
+.auth-title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.auth-card .subtitle {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color-strong);
+    background: #ffffff;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-error {
+    color: var(--accent-red);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+}
+
+.form-error-box {
+    background: rgba(163, 57, 47, 0.06);
+    border: 1px solid rgba(163, 57, 47, 0.3);
+    border-radius: 6px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.2rem;
+    color: var(--color-v);
+    font-size: 0.9rem;
+}
+
+.form-error-box p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.auth-switch a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}

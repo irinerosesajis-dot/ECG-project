@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Result - {{ analysis.predicted_class }}{% endblock %}
+
+{% block content %}
+<div class="result-header">
+    <div class="header-left">
+        <a href="{% url 'ecg:history' %}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to History</a>
+        <h1>ECG Analysis Report</h1>
+        <p class="meta-info"><i class="fa-solid fa-file-waveform"></i> <strong>File:</strong> {{ analysis.filename }} | <i class="fa-solid fa-clock"></i> {{ analysis.uploaded_at }}</p>
+    </div>
+</div>
+
+<!-- Primary Result Summary Banner -->
+<div class="summary-banner glass-card banner-{{ analysis.predicted_class }}">
+    <div class="banner-badge">
+        <span class="badge-label">Predicted Arrhythmia Class</span>
+        <h2 class="class-title">
+            {% if analysis.predicted_class == 'N' %}
+                <i class="fa-solid fa-heart-circle-check"></i> Normal Beat (N)
+            {% elif analysis.predicted_class == 'S' %}
+                <i class="fa-solid fa-heart-circle-bolt"></i> Supraventricular Ectopic Beat (S)
+            {% elif analysis.predicted_class == 'V' %}
+                <i class="fa-solid fa-heart-circle-exclamation"></i> Ventricular Ectopic Beat (V)
+            {% elif analysis.predicted_class == 'F' %}
+                <i class="fa-solid fa-code-merge"></i> Fusion Beat (F)
+            {% else %}
+                <i class="fa-solid fa-circle-question"></i> Unknown / Paced Beat (Q)
+            {% endif %}
+        </h2>
+    </div>
+
+    <div class="banner-confidence">
+        <span class="confidence-label">AI Confidence Score</span>
+        <div class="confidence-val">{{ analysis.confidence }}%</div>
+        <div class="confidence-bar-bg">
+            <div class="confidence-bar-fill" style="width: {{ analysis.confidence }}%;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Plain-Language Explanation for the User -->
+<div class="section-container">
+    <h2 class="section-title"><i class="fa-solid fa-comment-medical"></i> What This Means For You</h2>
+    <div class="plain-summary glass-card">
+        <p class="plain-summary-text">
+            {% if analysis.predicted_class == 'N' %}
+                Your heartbeat in this recording looks <strong>normal</strong>. The AI did not detect signs of an irregular heart rhythm in this beat.
+            {% elif analysis.predicted_class == 'S' %}
+                The AI detected a <strong>supraventricular ectopic beat</strong> &mdash; an early or extra heartbeat that starts in the upper chambers of the heart (the atria). This is a common type of irregular heartbeat and is often harmless on its own, though frequent occurrences are worth discussing with a doctor.
+            {% elif analysis.predicted_class == 'V' %}
+                The AI detected a <strong>ventricular ectopic beat</strong> &mdash; an early or extra heartbeat that starts in the lower chambers of the heart (the ventricles). Occasional beats like this are common and usually not dangerous, but if they happen often or come with symptoms such as dizziness, chest discomfort, or shortness of breath, it is worth speaking with a doctor.
+            {% elif analysis.predicted_class == 'F' %}
+                The AI detected a <strong>fusion beat</strong> &mdash; a heartbeat that blends features of both a normal beat and an irregular one. This usually is not a concern by itself, but can be a useful signal for a doctor reviewing your overall heart rhythm.
+            {% else %}
+                The AI could not confidently match this heartbeat to a clear, recognizable pattern &mdash; or it may be from a pacemaker. This result is inconclusive; if you do not have a pacemaker and are experiencing symptoms, it is worth having this reviewed by a healthcare professional.
+            {% endif %}
+        </p>
+        <p class="plain-summary-confidence">
+            <i class="fa-solid fa-gauge-high"></i>
+            {% if analysis.confidence >= 90 %}
+                The AI is <strong>very confident</strong> in this result ({{ analysis.confidence }}%).
+            {% elif analysis.confidence >= 75 %}
+                The AI is <strong>fairly confident</strong> in this result ({{ analysis.confidence }}%).
+            {% elif analysis.confidence >= 50 %}
+                The AI has <strong>moderate confidence</strong> in this result ({{ analysis.confidence }}%) &mdash; there is some uncertainty.
+            {% else %}
+                The AI has <strong>low confidence</strong> in this result ({{ analysis.confidence }}%) &mdash; treat this prediction with caution.
+            {% endif %}
+        </p>
+        <p class="plain-summary-disclaimer">
+            <i class="fa-solid fa-shield-halved"></i> This is an academic research tool, not a medical device. It does not provide a medical diagnosis &mdash; please consult a qualified healthcare professional about any heart health concerns.
+        </p>
+    </div>
+</div>
+
+<!-- Detailed Class Probabilities Breakdown -->
+<div class="section-container">
+    <h2 class="section-title"><i class="fa-solid fa-chart-column"></i> Multi-Class Probability Distribution</h2>
+    
+    <div class="probabilities-grid glass-card">
+        {% for class_name, prob in analysis.probabilities.items %}
+            <div class="prob-row">
+                <div class="prob-info">
+                    <span class="prob-class">Class {{ class_name }}</span>
+                    <span class="prob-val">{{ prob }}%</span>
+                </div>
+                <div class="prob-bar-bg">
+                    <div class="prob-bar-fill fill-{{ class_name }}" style="width: {{ prob }}%;"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Signal Waveform & FFT Spectrum Visualizations -->
+<div class="visuals-grid">
+    <div class="visual-card glass-card">
+        <h3><i class="fa-solid fa-wave-square"></i> Preprocessed ECG Waveform</h3>
+        <img src="{{ analysis.plot_urls.waveform }}" alt="Preprocessed ECG Signal Waveform" class="plot-img">
+    </div>
+
+    <div class="visual-card glass-card">
+        <h3><i class="fa-solid fa-chart-bar"></i> FFT Spectral Magnitude Features</h3>
+        <img src="{{ analysis.plot_urls.fft }}" alt="FFT Spectrum Magnitude Features" class="plot-img">
+    </div>
+</div>
+
+<!-- SHAP Explainable AI Section -->
+<div class="section-container">
+    <h2 class="section-title"><i class="fa-solid fa-lightbulb"></i> SHAP Explainable AI Feature Attribution</h2>
+    <div class="shap-card glass-card">
+        {% if analysis.plot_urls.shap %}
+            <p class="shap-description">
+                The image below highlights which parts of your heartbeat the AI paid the most attention to when making this prediction.
+                <strong>Red areas</strong> are the parts of the waveform that pushed the AI toward this result; <strong>blue areas</strong> had less influence.
+                This is here so the result is not a "black box" &mdash; it shows the prediction is based on real, visible patterns in your heartbeat shape, not a random guess.
+            </p>
+            <img src="{{ analysis.plot_urls.shap }}" alt="SHAP Explainability Feature Attribution" class="plot-img shap-img">
+        {% else %}
+            <div class="alert alert-info py-3">
+                <i class="fa-solid fa-circle-info"></i> {{ analysis.shap_error|default:"SHAP explanation could not be generated." }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+
+<!-- Beat-Level Breakdown Table if Multiple Beats Detected -->
+{% if analysis.beat_predictions %}
+<div class="section-container">
+    <h2 class="section-title"><i class="fa-solid fa-list-ol"></i> Beat-by-Beat Segmentation Summary</h2>
+    <div class="table-responsive glass-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Beat #</th>
+                    <th>R-Peak Sample Index</th>
+                    <th>Predicted Class</th>
+                    <th>Confidence</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for beat in analysis.beat_predictions %}
+                <tr>
+                    <td>Beat #{{ beat.beat_index|add:1 }}</td>
+                    <td><code>Sample {{ beat.r_peak_sample }}</code></td>
+                    <td><span class="badge badge-{{ beat.predicted_class }}">Class {{ beat.predicted_class }}</span></td>
+                    <td><strong>{% widthratio beat.confidence 1 100 %}%</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

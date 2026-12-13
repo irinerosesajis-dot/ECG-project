@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload ECG Signal - AI Analysis{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <div class="upload-header text-center">
+        <h1>Upload ECG Signal File</h1>
+        <p class="subtitle">Select or drag & drop a raw ECG waveform file (.csv, .txt, .dat) for automated arrhythmia detection.</p>
+    </div>
+
+    <div class="upload-card glass-card">
+        <form method="post" enctype="multipart/form-data" id="ecgUploadForm">
+            {% csrf_token %}
+            
+            <div class="drag-drop-zone" id="dragDropZone">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <h3>Drag & Drop ECG File Here</h3>
+                <p class="drop-text">or click to browse your local computer</p>
+                {{ form.ecg_file }}
+                <div class="file-name-display" id="fileNameDisplay">No file selected</div>
+            </div>
+
+            {% if form.ecg_file.errors %}
+                <div class="form-error-box">
+                    {% for error in form.ecg_file.errors %}
+                        <p><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="file-info-box">
+                <h4><i class="fa-solid fa-circle-info"></i> Supported File Formats & Requirements</h4>
+                <ul>
+                    <li><strong>.csv / .txt</strong>: Single-column or multi-column numeric ECG sample arrays (sampling rate ~360 Hz).</li>
+                    <li><strong>.dat</strong>: Standard WFDB binary record files from MIT-BIH Arrhythmia Database.</li>
+                    <li><strong>Maximum File Size</strong>: 20 MB per upload.</li>
+                </ul>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                    <i class="fa-solid fa-bolt"></i> Start FFT + BiLSTM AI Analysis
+                </button>
+            </div>
+        </form>
+
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner"></div>
+            <h3>Processing ECG Signal...</h3>
+            <p>Applying SOS Bandpass Filtering, Real FFT Spectral Extraction, BiLSTM Inference, and SHAP Explainable AI.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Error - ECG System{% endblock %}
+
+{% block content %}
+<div class="error-container glass-card text-center">
+    <div class="error-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <h2>ECG Processing Error</h2>
+    <p class="error-text">{{ error_message }}</p>
+    
+    <div class="error-actions">
+        <a href="{% url 'ecg:upload' %}" class="btn btn-primary"><i class="fa-solid fa-rotate-left"></i> Try Uploading Again</a>
+        <a href="{% url 'ecg:home' %}" class="btn btn-secondary"><i class="fa-solid fa-house"></i> Return to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

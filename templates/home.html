@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - ECG Arrhythmia Analysis{% endblock %}
+
+{% block content %}
+<div class="dashboard-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">FFT & AI Integrated ECG Signal Analysis</h1>
+        <p class="hero-subtitle">Automated cardiac arrhythmia classification powered by Fast Fourier Transform feature fusion, Bidirectional LSTM deep learning networks, and SHAP Explainable AI.</p>
+        <div class="hero-actions">
+            <a href="{% url 'ecg:upload' %}" class="btn btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Analyze New ECG File</a>
+            <a href="{% url 'ecg:history' %}" class="btn btn-secondary"><i class="fa-solid fa-list-check"></i> View History Log</a>
+        </div>
+    </div>
+</div>
+
+<!-- Key Performance Metrics Grid -->
+<div class="stats-grid">
+    <div class="stat-card glass-card">
+        <div class="stat-icon icon-blue"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="stat-info">
+            <h3 class="stat-value">{{ stats.total_analyses }}</h3>
+            <p class="stat-label">Total ECG Analyses</p>
+        </div>
+    </div>
+    
+    <div class="stat-card glass-card">
+        <div class="stat-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-info">
+            <h3 class="stat-value">{{ stats.normal_count }}</h3>
+            <p class="stat-label">Normal Heartbeats (N)</p>
+        </div>
+    </div>
+
+    <div class="stat-card glass-card">
+        <div class="stat-icon icon-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+            <h3 class="stat-value">{{ stats.abnormal_count }}</h3>
+            <p class="stat-label">Arrhythmia Detected</p>
+        </div>
+    </div>
+
+    <div class="stat-card glass-card">
+        <div class="stat-icon icon-purple"><i class="fa-solid fa-brain"></i></div>
+        <div class="stat-info">
+            <h3 class="stat-value">AAMI 5-Class</h3>
+            <p class="stat-label">Standard Multi-Class</p>
+        </div>
+    </div>
+</div>
+
+<!-- Pipeline Architecture Highlights -->
+<div class="section-container">
+    <h2 class="section-title"><i class="fa-solid fa-microchip"></i> System Architecture Highlights</h2>
+    
+    <div class="architecture-cards">
+        <div class="arch-card glass-card">
+            <div class="arch-number">01</div>
+            <h3>ECG Filtering & SOS Bandpass</h3>
+            <p>Removes baseline wander and high-frequency noise using zero-phase forward-backward Butterworth SOS filtering (0.5 - 45 Hz).</p>
+        </div>
+
+        <div class="arch-card glass-card">
+            <div class="arch-number">02</div>
+            <h3>FFT Frequency Extraction</h3>
+            <p>Computes positive magnitude spectral components using Real Fast Fourier Transform to capture high-order harmonic features.</p>
+        </div>
+
+        <div class="arch-card glass-card">
+            <div class="arch-number">03</div>
+            <h3>Dual BiLSTM Feature Fusion</h3>
+            <p>Combines sequential temporal waveform representations with spectral FFT dense representations inside a fused Keras Functional network.</p>
+        </div>
+
+        <div class="arch-card glass-card">
+            <div class="arch-number">04</div>
+            <h3>SHAP Explainable AI</h3>
+            <p>Provides interpretable feature attribution overlays explaining exactly which ECG timesteps and frequency bins drove the prediction.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Analyses Table -->
+<div class="section-container">
+    <div class="section-header">
+        <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent ECG Uploads</h2>
+        <a href="{% url 'ecg:history' %}" class="link-more">View All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="table-responsive glass-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Analysis ID</th>
+                    <th>File Name</th>
+                    <th>Uploaded At</th>
+                    <th>Predicted Class</th>
+                    <th>Confidence</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in stats.recent_analyses %}
+                <tr>
+                    <td><code>{{ item.analysis_id|slice:":8" }}...</code></td>
+                    <td>{{ item.filename }}</td>
+                    <td>{{ item.uploaded_at }}</td>
+                    <td>
+                        <span class="badge badge-{{ item.predicted_class }}">
+                            Class {{ item.predicted_class }}
+                        </span>
+                    </td>
+                    <td><strong>{{ item.confidence }}%</strong></td>
+                    <td>
+                        <a href="{% url 'ecg:result' item.analysis_id %}" class="btn-sm btn-outline">
+                            <i class="fa-solid fa-eye"></i> View Report
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">No ECG analyses recorded yet. Upload your first ECG signal file to begin!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

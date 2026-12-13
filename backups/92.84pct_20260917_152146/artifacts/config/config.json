@@ -1,0 +1,116 @@
+{
+    "DATASET_PATH": "C:\\final\\data\\mit_bih",
+    "MODEL_PATH": "C:\\final\\models\\bilstm_fft_best.keras",
+    "TIME_SCALER_PATH": "C:\\final\\artifacts\\scalers\\time_scaler.pkl",
+    "FFT_SCALER_PATH": "C:\\final\\artifacts\\scalers\\fft_scaler.pkl",
+    "RR_SCALER_PATH": "C:\\final\\artifacts\\scalers\\rr_scaler.pkl",
+    "RANDOM_SEED": 42,
+    "TRAIN_RECORDS": [
+        "106",
+        "109",
+        "114",
+        "116",
+        "118",
+        "119",
+        "124",
+        "201",
+        "203",
+        "205",
+        "207",
+        "208",
+        "209",
+        "213",
+        "214",
+        "215",
+        "220",
+        "221",
+        "222",
+        "223",
+        "228",
+        "230",
+        "231",
+        "232",
+        "233",
+        "102",
+        "217"
+    ],
+    "VALIDATION_RECORDS": [
+        "105",
+        "111",
+        "113",
+        "117",
+        "104",
+        "123",
+        "200",
+        "101",
+        "108",
+        "112",
+        "115",
+        "122",
+        "212",
+        "234"
+    ],
+    "TEST_RECORDS": [
+        "107",
+        "202",
+        "210",
+        "219",
+        "100",
+        "103",
+        "121"
+    ],
+    "SAMPLING_RATE": 360.0,
+    "LOWCUT": 0.5,
+    "HIGHCUT": 45.0,
+    "FILTER_ORDER": 4,
+    "NOTCH_FREQ": 60.0,
+    "BEAT_BEFORE": 90,
+    "BEAT_AFTER": 180,
+    "TARGET_LENGTH": 270,
+    "FFT_SIZE": 64,
+    "RR_FEATURE_SIZE": 4,
+    "CLASS_MAPPING": {
+        "N": [
+            "N",
+            "L",
+            "R",
+            "e",
+            "j"
+        ],
+        "S": [
+            "A",
+            "a",
+            "J",
+            "S"
+        ],
+        "V": [
+            "V",
+            "E"
+        ],
+        "F": [
+            "F"
+        ],
+        "Q": [
+            "/",
+            "f",
+            "Q"
+        ]
+    },
+    "CLASS_NAMES": [
+        "F",
+        "N",
+        "Q",
+        "S",
+        "V"
+    ],
+    "NUM_CLASSES": 5,
+    "LSTM_UNITS": 64,
+    "NUM_BILSTM_LAYERS": 2,
+    "DENSE_UNITS": 64,
+    "DROPOUT_RATE": 0.3,
+    "LEARNING_RATE": 0.001,
+    "BATCH_SIZE": 64,
+    "EPOCHS": 50,
+    "MAX_CLASS_WEIGHT": 3.0,
+    "NUM_SHAP_SAMPLES": 10
+}

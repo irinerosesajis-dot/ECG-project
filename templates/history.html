@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis History - ECG System{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    <div class="history-header">
+        <h1>ECG Analysis History Log</h1>
+        <p class="subtitle">Stored analysis records retrieved from MongoDB.</p>
+    </div>
+
+    <div class="table-responsive glass-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Analysis ID</th>
+                    <th>File Name</th>
+                    <th>Uploaded At</th>
+                    <th>Predicted Class</th>
+                    <th>Confidence</th>
+                    <th>Beats Analyzed</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td><code>{{ item.analysis_id|slice:":8" }}...</code></td>
+                    <td>{{ item.filename }}</td>
+                    <td>{{ item.uploaded_at }}</td>
+                    <td>
+                        <span class="badge badge-{{ item.predicted_class }}">
+                            Class {{ item.predicted_class }}
+                        </span>
+                    </td>
+                    <td><strong>{{ item.confidence }}%</strong></td>
+                    <td>{{ item.total_beats }} beats</td>
+                    <td>
+                        <a href="{% url 'ecg:result' item.analysis_id %}" class="btn-sm btn-primary">
+                            <i class="fa-solid fa-eye"></i> View Report
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4">No ECG analyses recorded in database history. Upload an ECG file to generate records.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

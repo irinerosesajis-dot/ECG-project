@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - ECG System{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card glass-card">
+        <h1 class="auth-title"><i class="fa-solid fa-right-to-bracket"></i> Log In</h1>
+        <p class="subtitle">Sign in to analyze ECG signals and view your history.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error-box">
+                    {% for error in form.non_field_errors %}
+                        <p><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> Log In</button>
+            </div>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="{% url 'ecg:signup' %}">Sign up</a></p>
+    </div>
+</div>
+{% endblock %}
